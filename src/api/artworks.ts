@@ -56,7 +56,8 @@ export async function searchArtworks(
       item.creators?.[0]?.description || "Unknown artist",
     date: item.creation_date || "Date unknown",
     description:
-      item.description || "No description available.",
+  item.description?.replace(/<[^>]*>/g, "").trim() ||
+  "No description available.",
     imageUrl:
       item.images?.print?.url ||
       item.images?.web?.url ||

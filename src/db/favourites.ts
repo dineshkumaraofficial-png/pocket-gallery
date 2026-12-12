@@ -38,7 +38,9 @@ export async function getFavourites(): Promise<Artwork[]> {
   return rows.map((row) => ({
     ...row,
     date: row.date ?? "",
-    description: row.description ?? "",
+    description:
+  row.description?.replace(/<[^>]*>/g, "").trim() ||
+  "No description available.",
     imageUrl: row.imageUrl ?? "",
     thumbnailUrl: row.thumbnailUrl ?? "",
   }));
