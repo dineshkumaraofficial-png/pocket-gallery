@@ -1,49 +1,67 @@
+import { asc, eq } from "drizzle-orm";
 import type { Artwork } from "../api/artworks";
 import { getDatabase } from "./database";
+import { favourites } from "./schema";
 
 export async function saveFavourite(artwork: Artwork) {
   const db = await getDatabase();
 
-  await db.runAsync(
-    `INSERT OR REPLACE INTO favourites
-    (id, title, artist, date, description, imageUrl, thumbnailUrl)
-    VALUES (?, ?, ?, ?, ?, ?, ?)`,
-    [
-      artwork.id,
-      artwork.title,
-      artwork.artist,
-      artwork.date,
-      artwork.description,
-      artwork.imageUrl,
-      artwork.thumbnailUrl,
-    ]
-  );
+  const values = {
+    id: artwork.id,
+    title: artwork.title,
+    artist: artwork.artist,
+    date: artwork.date,
+    description: artwork.description,
+    imageUrl: artwork.imageUrl,
+    thumbnailUrl: artwork.thumbnailUrl,
+  };
+
+  await db
+    .insert(favourites)
+    .values(values)
+    .onConflictDoUpdate({
+      target: favourites.id,
+      set: values,
+    })
+    .run();
 }
 
 export async function getFavourites(): Promise<Artwork[]> {
   const db = await getDatabase();
 
-  return await db.getAllAsync<Artwork>(
-    "SELECT * FROM favourites ORDER BY title ASC"
-  );
+  const rows = await db
+    .select()
+    .from(favourites)
+    .orderBy(asc(favourites.title))
+    .all();
+
+  return rows.map((row) => ({
+    ...row,
+    date: row.date ?? "",
+    description: row.description ?? "",
+    imageUrl: row.imageUrl ?? "",
+    thumbnailUrl: row.thumbnailUrl ?? "",
+  }));
+
 }
 
 export async function removeFavourite(id: number) {
   const db = await getDatabase();
 
-  await db.runAsync(
-    "DELETE FROM favourites WHERE id = ?",
-    [id]
-  );
+  await db
+    .delete(favourites)
+    .where(eq(favourites.id, id))
+    .run();
 }
 
 export async function isFavourite(id: number): Promise<boolean> {
   const db = await getDatabase();
 
-  const result = await db.getFirstAsync(
-    "SELECT id FROM favourites WHERE id = ?",
-    [id]
-  );
+  const result = await db
+    .select({ id: favourites.id })
+    .from(favourites)
+    .where(eq(favourites.id, id))
+    .get();
 
-  return result !== null;
+  return result !== undefined;
 }
