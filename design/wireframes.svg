@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+
+  <style>
+    text { font-family: Arial, sans-serif; fill: #242424; font-size: 15px; }
+    .heading { font-size: 22px; font-weight: bold; }
+    .phone { fill: #FAF8F3; stroke: #333; stroke-width: 2; }
+    .button { fill: #315C50; rx: 8; }
+    .white { fill: white; }
+    .image { fill: #D9D9D9; stroke: #999; }
+    .note { font-size: 13px; fill: #555; }
+  </style>
+
+  <rect width="1200" height="760" fill="#FFFFFF"/>
+
+  <text x="600" y="35" text-anchor="middle" class="heading">
+    Pocket Gallery - Initial UI Wireframes
+  </text>
+
+  <!-- Screen 1: Explore -->
+  <g transform="translate(20,65)">
+    <rect width="270" height="550" rx="22" class="phone"/>
+
+    <text x="20" y="45" class="heading">Pocket Gallery</text>
+
+    <rect x="20" y="65" width="230" height="45" rx="8" fill="white" stroke="#999"/>
+    <text x="32" y="93">Search artworks</text>
+
+    <rect x="20" y="120" width="230" height="45" class="button"/>
+    <text x="135" y="148" text-anchor="middle" class="white">Search</text>
+
+    <rect x="20" y="185" width="75" height="75" class="image"/>
+    <text x="110" y="210">Artwork title</text>
+    <text x="110" y="235">Artist name</text>
+
+    <rect x="20" y="275" width="75" height="75" class="image"/>
+    <text x="110" y="300">Artwork title</text>
+    <text x="110" y="325">Artist name</text>
+
+    <rect x="20" y="365" width="75" height="75" class="image"/>
+    <text x="110" y="390">Artwork title</text>
+    <text x="110" y="415">Artist name</text>
+
+    <rect x="20" y="450" width="230" height="40" class="button"/>
+    <text x="135" y="475" text-anchor="middle" class="white">Load more</text>
+
+    <line x1="10" y1="500" x2="260" y2="500" stroke="#999"/>
+    <text x="20" y="530">Explore</text>
+    <text x="110" y="530">Saved</text>
+    <text x="195" y="530">Settings</text>
+
+    <text x="135" y="580" text-anchor="middle" class="heading">1. Explore</text>
+    <text x="10" y="610" class="note">D1: Bottom navigation</text>
+    <text x="10" y="630" class="note">D2: Manual search button</text>
+    <text x="10" y="650" class="note">D3: Consistent list layout</text>
+    <text x="10" y="670" class="note">D4: Manual pagination</text>
+  </g>
+
+  <!-- Screen 2: Artwork Details -->
+  <g transform="translate(315,65)">
+    <rect width="270" height="550" rx="22" class="phone"/>
+
+    <text x="20" y="40">Back</text>
+
+    <rect x="20" y="60" width="230" height="220" rx="8" class="image"/>
+    <text x="135" y="175" text-anchor="middle">Artwork image</text>
+
+    <text x="20" y="315" class="heading">Artwork title</text>
+    <text x="20" y="345">Artist name</text>
+    <text x="20" y="370">Creation date</text>
+
+    <text x="20" y="405">Artwork description</text>
+    <text x="20" y="430">Museum information</text>
+
+    <rect x="20" y="455" width="230" height="45" class="button"/>
+    <text x="135" y="483" text-anchor="middle" class="white">Save artwork</text>
+
+    <text x="20" y="530" class="note">Source: Cleveland Museum of Art</text>
+
+    <text x="135" y="580" text-anchor="middle" class="heading">2. Details</text>
+    <text x="10" y="610" class="note">D5: Clear information hierarchy</text>
+    <text x="10" y="630" class="note">D6: Explicit save button</text>
+    <text x="10" y="650" class="note">D7: Consistent visual theme</text>
+  </g>
+
+  <!-- Screen 3: Favourites -->
+  <g transform="translate(610,65)">
+    <rect width="270" height="550" rx="22" class="phone"/>
+
+    <text x="20" y="45" class="heading">Favourites</text>
+    <text x="20" y="75">Available offline</text>
+
+    <rect x="20" y="100" width="85" height="95" class="image"/>
+    <text x="120" y="125">Artwork title</text>
+    <text x="120" y="150">Artist name</text>
+    <text x="120" y="180">Remove</text>
+
+    <rect x="20" y="215" width="85" height="95" class="image"/>
+    <text x="120" y="240">Artwork title</text>
+    <text x="120" y="265">Artist name</text>
+    <text x="120" y="295">Remove</text>
+
+    <rect x="20" y="330" width="85" height="95" class="image"/>
+    <text x="120" y="355">Artwork title</text>
+    <text x="120" y="380">Artist name</text>
+    <text x="120" y="410">Remove</text>
+
+    <rect x="20" y="450" width="230" height="40" rx="8" fill="#E1E9E5"/>
+    <text x="135" y="475" text-anchor="middle">Removed - Undo</text>
+
+    <line x1="10" y1="500" x2="260" y2="500" stroke="#999"/>
+    <text x="20" y="530">Explore</text>
+    <text x="110" y="530">Saved</text>
+    <text x="195" y="530">Settings</text>
+
+    <text x="135" y="580" text-anchor="middle" class="heading">3. Favourites</text>
+    <text x="10" y="610" class="note">D6: Undo accidental removal</text>
+    <text x="10" y="630" class="note">D12: Local data storage</text>
+    <text x="10" y="650" class="note">Mikko: Offline access</text>
+  </g>
+
+  <!-- Screen 4: Settings -->
+  <g transform="translate(905,65)">
+    <rect width="270" height="550" rx="22" class="phone"/>
+
+    <text x="20" y="45" class="heading">Settings</text>
+
+    <text x="20" y="95">Large text</text>
+    <rect x="195" y="75" width="55" height="30" rx="15" fill="#AAAAAA"/>
+    <circle cx="210" cy="90" r="11" fill="white"/>
+    <text x="20" y="125" class="note">Increase reading size</text>
+
+    <line x1="20" y1="150" x2="250" y2="150" stroke="#CCC"/>
+
+    <text x="20" y="190">High contrast</text>
+    <rect x="195" y="170" width="55" height="30" rx="15" fill="#AAAAAA"/>
+    <circle cx="210" cy="185" r="11" fill="white"/>
+    <text x="20" y="220" class="note">Improve text visibility</text>
+
+    <line x1="20" y1="245" x2="250" y2="245" stroke="#CCC"/>
+
+    <text x="20" y="285">Data saver</text>
+    <rect x="195" y="265" width="55" height="30" rx="15" fill="#AAAAAA"/>
+    <circle cx="210" cy="280" r="11" fill="white"/>
+    <text x="20" y="315" class="note">Reduce image downloads</text>
+
+    <line x1="10" y1="500" x2="260" y2="500" stroke="#999"/>
+    <text x="20" y="530">Explore</text>
+    <text x="110" y="530">Saved</text>
+    <text x="195" y="530">Settings</text>
+
+    <text x="135" y="580" text-anchor="middle" class="heading">4. Settings</text>
+    <text x="10" y="610" class="note">D10: Accessibility controls</text>
+    <text x="10" y="630" class="note">D11: Persistent settings</text>
+    <text x="10" y="650" class="note">Raili: Large text and contrast</text>
+    <text x="10" y="670" class="note">Mikko: Data-saving mode</text>
+  </g>
+
+</svg>
