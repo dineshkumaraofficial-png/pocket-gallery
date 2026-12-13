@@ -1,3 +1,4 @@
+
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 export const favourites = sqliteTable("favourites", {
@@ -8,4 +9,14 @@ export const favourites = sqliteTable("favourites", {
   description: text("description"),
   imageUrl: text("imageUrl"),
   thumbnailUrl: text("thumbnailUrl"),
+});
+
+export const settings = sqliteTable("settings", {
+  id: integer("id").primaryKey(),
+  highContrast: integer("highContrast", {
+    mode: "boolean",
+  }).notNull().default(false),
+  dataSaver: integer("dataSaver", {
+    mode: "boolean",
+  }).notNull().default(false),
 });

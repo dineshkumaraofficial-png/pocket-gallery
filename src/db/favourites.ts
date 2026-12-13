@@ -1,12 +1,14 @@
+
 import { asc, eq } from "drizzle-orm";
 import type { Artwork } from "../api/artworks";
 import { downloadArtworkImage } from "../utils/imageStorage";
 import { getDatabase } from "./database";
 import { favourites } from "./schema";
-
+import { getSettings } from "./settings";
 
 export async function saveFavourite(artwork: Artwork) {
   const db = await getDatabase();
+  const { dataSaver } = await getSettings();
 
   const values = {
     id: artwork.id,
@@ -27,9 +29,13 @@ export async function saveFavourite(artwork: Artwork) {
     })
     .run();
 
+  const downloadUrl = dataSaver
+    ? artwork.thumbnailUrl || null
+    : artwork.imageUrl || artwork.thumbnailUrl || null;
+
   await downloadArtworkImage(
     artwork.id,
-    artwork.imageUrl || artwork.thumbnailUrl || null
+    downloadUrl
   );
 }
 
@@ -46,12 +52,11 @@ export async function getFavourites(): Promise<Artwork[]> {
     ...row,
     date: row.date ?? "",
     description:
-  row.description?.replace(/<[^>]*>/g, "").trim() ||
-  "No description available.",
+      row.description?.replace(/<[^>]*>/g, "").trim() ||
+      "No description available.",
     imageUrl: row.imageUrl ?? "",
     thumbnailUrl: row.thumbnailUrl ?? "",
   }));
-
 }
 
 export async function removeFavourite(id: number) {

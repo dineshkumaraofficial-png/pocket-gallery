@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import {
   Image,
@@ -7,6 +8,7 @@ import {
   View,
 } from "react-native";
 import type { Artwork } from "../api/artworks";
+import { useSettings } from "../context/SettingsContext";
 import { getLocalImageUri } from "../utils/imageStorage";
 
 interface Props {
@@ -19,16 +21,18 @@ export default function ArtworkCard({
   onPress,
 }: Props) {
   const [failed, setFailed] = useState(false);
+  const { highContrast, dataSaver } = useSettings();
+
+  const styles = createStyles(highContrast);
 
   const imageUri =
     getLocalImageUri(artwork.id) ||
     artwork.thumbnailUrl ||
-    artwork.imageUrl;
+    (dataSaver ? null : artwork.imageUrl);
 
   useEffect(() => {
     setFailed(false);
   }, [artwork.id, imageUri]);
-
 
   return (
     <Pressable
@@ -72,57 +76,59 @@ export default function ArtworkCard({
   );
 }
 
-const styles = StyleSheet.create({
-  card: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "#FFFFFF",
-    padding: 12,
-    marginBottom: 12,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#DADDD8",
-    minHeight: 100,
-    gap: 12,
-  },
-  pressed: {
-    backgroundColor: "#E2EBE6",
-  },
-  image: {
-    width: 80,
-    height: 80,
-    borderRadius: 8,
-    backgroundColor: "#E5E5E5",
-  },
-  placeholder: {
-    width: 80,
-    minHeight: 80,
-    borderRadius: 8,
-    backgroundColor: "#E5E5E5",
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 4,
-  },
-  placeholderText: {
-    color: "#444444",
-    fontSize: 12,
-    textAlign: "center",
-  },
-  info: {
-    flex: 1,
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: "bold",
-    color: "#1F2925",
-    marginBottom: 6,
-  },
-  artist: {
-    fontSize: 16,
-    color: "#555555",
-  },
-  arrow: {
-    fontSize: 28,
-    color: "#315C50",
-  },
-});
+function createStyles(highContrast: boolean) {
+  return StyleSheet.create({
+    card: {
+      flexDirection: "row",
+      alignItems: "center",
+      backgroundColor: highContrast ? "#000000" : "#FFFFFF",
+      padding: 12,
+      marginBottom: 12,
+      borderRadius: 12,
+      borderWidth: highContrast ? 2 : 1,
+      borderColor: highContrast ? "#FFFFFF" : "#DADDD8",
+      minHeight: 100,
+      gap: 12,
+    },
+    pressed: {
+      backgroundColor: highContrast ? "#333333" : "#E2EBE6",
+    },
+    image: {
+      width: 80,
+      height: 80,
+      borderRadius: 8,
+      backgroundColor: highContrast ? "#222222" : "#E5E5E5",
+    },
+    placeholder: {
+      width: 80,
+      minHeight: 80,
+      borderRadius: 8,
+      backgroundColor: highContrast ? "#222222" : "#E5E5E5",
+      justifyContent: "center",
+      alignItems: "center",
+      padding: 4,
+    },
+    placeholderText: {
+      color: highContrast ? "#FFFFFF" : "#444444",
+      fontSize: 12,
+      textAlign: "center",
+    },
+    info: {
+      flex: 1,
+    },
+    title: {
+      fontSize: 18,
+      fontWeight: "bold",
+      color: highContrast ? "#FFFFFF" : "#1F2925",
+      marginBottom: 6,
+    },
+    artist: {
+      fontSize: 16,
+      color: highContrast ? "#FFFFFF" : "#555555",
+    },
+    arrow: {
+      fontSize: 28,
+      color: highContrast ? "#FFFFFF" : "#315C50",
+    },
+  });
+}

@@ -1,3 +1,4 @@
+
 import { drizzle } from "drizzle-orm/expo-sqlite";
 import * as SQLite from "expo-sqlite";
 import * as schema from "./schema";
@@ -17,6 +18,16 @@ async function initializeDatabase() {
       imageUrl TEXT,
       thumbnailUrl TEXT
     );
+
+    CREATE TABLE IF NOT EXISTS settings (
+      id INTEGER PRIMARY KEY,
+      highContrast INTEGER NOT NULL DEFAULT 0,
+      dataSaver INTEGER NOT NULL DEFAULT 0
+    );
+
+    INSERT OR IGNORE INTO settings (
+      id, highContrast, dataSaver
+    ) VALUES (1, 0, 0);
   `);
 
   return drizzle(database, { schema });

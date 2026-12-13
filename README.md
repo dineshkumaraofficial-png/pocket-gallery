@@ -171,3 +171,29 @@ Dinesh Kumara
 ## License
 
 See the LICENSE file for license information.
+
+## Accessibility and User Preferences
+
+- High contrast mode for improved readability.
+- Data saver mode that prioritises smaller artwork images.
+- User preferences stored locally using SQLite and Drizzle ORM.
+- Full-screen artwork viewing mode.
+- Scrollable layouts supporting large system font sizes.
+- Accessibility labels for interactive elements.
+
+## Final Testing Results
+
+- TypeScript compilation: Passed.
+- Offline artwork viewing: Passed for tested favourites.
+- Settings persistence after restarting: Passed.
+- High contrast mode: Tested.
+- Data saver mode: Implemented and enabled successfully.
+- Maximum system font size: Tested with layout improvements.
+- Basic iOS VoiceOver announcements: Passed.
+- Full-screen artwork viewing: Passed.
+
+## Known Limitations
+
+- Actual mobile data savings have not been quantitatively measured.
+- Screen reader testing was limited to basic VoiceOver checks.
+- Internet access is required to search for new artworks.
