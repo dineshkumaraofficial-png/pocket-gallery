@@ -1,7 +1,9 @@
 import { asc, eq } from "drizzle-orm";
 import type { Artwork } from "../api/artworks";
+import { downloadArtworkImage } from "../utils/imageStorage";
 import { getDatabase } from "./database";
 import { favourites } from "./schema";
+
 
 export async function saveFavourite(artwork: Artwork) {
   const db = await getDatabase();
@@ -24,6 +26,11 @@ export async function saveFavourite(artwork: Artwork) {
       set: values,
     })
     .run();
+
+  await downloadArtworkImage(
+    artwork.id,
+    artwork.imageUrl || artwork.thumbnailUrl || null
+  );
 }
 
 export async function getFavourites(): Promise<Artwork[]> {

@@ -15,6 +15,7 @@ import {
     removeFavourite,
     saveFavourite,
 } from "../db/favourites";
+import { getLocalImageUri } from "../utils/imageStorage";
 interface Props {
     artwork: Artwork;
     onBack: () => void;
@@ -26,14 +27,26 @@ export default function ArtworkDetailsScreen({
 }: Props) {
     const [saved, setSaved] = useState<boolean | null>(null);
     const [saving, setSaving] = useState(false);
+    const [localImageUri, setLocalImageUri] =
+        useState<string | null>(null);
+    const [imageFailed, setImageFailed] = useState(false);
+
+    const imageUri =
+        localImageUri || artwork.imageUrl || artwork.thumbnailUrl;
+    useEffect(() => {
+        setImageFailed(false);
+    }, [artwork.id, imageUri]);
 
     useEffect(() => {
+        setLocalImageUri(getLocalImageUri(artwork.id));
+
         isFavourite(artwork.id)
             .then(setSaved)
             .catch((error) => {
                 console.error(error);
             });
     }, [artwork.id]);
+
     return (
         <SafeAreaView style={styles.container}>
             <Pressable
@@ -48,18 +61,21 @@ export default function ArtworkDetailsScreen({
             <ScrollView
                 contentContainerStyle={styles.content}
             >
-                {artwork.imageUrl ? (
+
+                {imageUri && !imageFailed ? (
                     <Image
-                        source={{ uri: artwork.imageUrl }}
+                        source={{ uri: imageUri }}
                         style={styles.image}
                         resizeMode="contain"
                         accessibilityLabel={artwork.title}
+                        onError={() => setImageFailed(true)}
                     />
                 ) : (
                     <View style={styles.placeholder}>
                         <Text>Image unavailable</Text>
                     </View>
                 )}
+
 
                 <Text style={styles.title}>
                     {artwork.title}
@@ -101,6 +117,7 @@ export default function ArtworkDetailsScreen({
                                 );
                             } else {
                                 await saveFavourite(artwork);
+                                setLocalImageUri(getLocalImageUri(artwork.id));
                                 setSaved(true);
                                 Alert.alert(
                                     "Success",

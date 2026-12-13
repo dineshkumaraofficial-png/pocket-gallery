@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
-    Image,
-    Pressable,
-    StyleSheet,
-    Text,
-    View,
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
 import type { Artwork } from "../api/artworks";
+import { getLocalImageUri } from "../utils/imageStorage";
 
 interface Props {
   artwork: Artwork;
@@ -19,6 +20,16 @@ export default function ArtworkCard({
 }: Props) {
   const [failed, setFailed] = useState(false);
 
+  const imageUri =
+    getLocalImageUri(artwork.id) ||
+    artwork.thumbnailUrl ||
+    artwork.imageUrl;
+
+  useEffect(() => {
+    setFailed(false);
+  }, [artwork.id, imageUri]);
+
+
   return (
     <Pressable
       style={({ pressed }) => [
@@ -30,9 +41,9 @@ export default function ArtworkCard({
       accessibilityLabel={`${artwork.title}, by ${artwork.artist}`}
       accessibilityHint="Opens artwork details"
     >
-      {artwork.thumbnailUrl && !failed ? (
+      {imageUri && !failed ? (
         <Image
-          source={{ uri: artwork.thumbnailUrl }}
+          source={{ uri: imageUri }}
           style={styles.image}
           resizeMode="cover"
           onError={() => setFailed(true)}
